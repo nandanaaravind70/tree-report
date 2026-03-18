@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Nadu Tree-Transformer Issue Reporter</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌳 Tamil Nadu Power Line Issue Reporter</h1>
+        <p>Click on map to auto-fill all location details</p>
+        
+        <!-- Live Map Section -->
+        <div class="map-container">
+            <h2>🗺️ Click on Map to Select Location</h2>
+            <div id="liveMap" style="height: 400px; width: 100%; border-radius: 10px;"></div>
+            <div id="mapStatus" class="status-info">📍 Click anywhere on map to select location</div>
+        </div>
+        
+        <!-- Report Form -->
+        <div class="form-container" id="formContainer">
+            <h2>📝 Submit New Report</h2>
+            <form id="reportForm">
+                <div class="form-group">
+                    <label>Customer Name:</label>
+                    <input type="text" id="customerName" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number:</label>
+                    <input type="tel" id="phoneNumber" placeholder="10 digit mobile number" pattern="[0-9]{10}" required>
+                </div>
+                
+                <!-- Auto-filled from map -->
+                <div class="form-group">
+                    <label>District <span style="color: green;">(Auto-filled from map)</span>:</label>
+                    <input type="text" id="district" placeholder="Will auto-fill from map" readonly required class="auto-field">
+                </div>
+
+                <!-- Auto-filled from map -->
+                <div class="form-group">
+                    <label>Area/Nagar Name <span style="color: green;">(Auto-filled from map)</span>:</label>
+                    <input type="text" id="areaName" placeholder="Will auto-fill from map" readonly required class="auto-field">
+                </div>
+                
+                <!-- Auto-filled from map -->
+                <div class="form-group">
+                    <label>Street/Landmark <span style="color: green;">(Auto-filled from map)</span>:</label>
+                    <input type="text" id="streetName" placeholder="Will auto-fill from map" readonly required class="auto-field">
+                </div>
+                
+                <!-- NEW: EB Office Auto-filled based on area -->
+                <div class="form-group">
+                    <label>Assigned EB Office <span style="color: blue;">(Auto-selected)</span>:</label>
+                    <input type="text" id="ebOffice" placeholder="Will auto-fill based on location" readonly class="auto-field" style="background-color: #e8f4fd;">
+                </div>
+                
+                <!-- Hidden fields for coordinates -->
+                <input type="hidden" id="latitude" value="">
+                <input type="hidden" id="longitude" value="">
+                <input type="hidden" id="fullAddress" value="">
+                <input type="hidden" id="ebOfficeName" value="">
+                
+                <div class="form-group">
+                    <label>Additional Description (Optional):</label>
+                    <textarea id="description" rows="3" placeholder="Any additional details about the tree and transformer issue..."></textarea>
+                </div>
+                
+                <!-- IMAGE UPLOAD SECTION -->
+                <div class="form-group">
+                    <label>Upload Photo <span style="color: red;">* (Must show tree touching power lines)</span>:</label>
+                    <input type="file" id="imageUpload" accept="image/*" required>
+                    <div id="imageValidationStatus" class="validation-status" style="display: none;"></div>
+                    <div id="imagePreview"></div>
+                    <small class="hint">📸 Upload clear photo showing both the tree AND power lines/electric poles</small>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">📤 Submit Report</button>
+            </form>
+        </div>
+        
+        <!-- Report Result -->
+        <div class="result-container" id="resultContainer" style="display: none;">
+            <h2>✅ Report Submitted Successfully!</h2>
+            <div class="report-card">
+                <p><strong>Your Report ID:</strong></p>
+                <div class="report-id" id="displayReportId"></div>
+                <div id="submittedDetails" class="details-box"></div>
+                <button onclick="showNewForm()" class="new-btn">📋 Submit New Report</button>
+                <button onclick="showTrackForm()" class="track-btn">🔍 Track Report</button>
+            </div>
+        </div>
+        
+        <!-- Track Report -->
+        <div class="track-container" id="trackContainer" style="display: none;">
+            <h2>🔍 Track Your Report</h2>
+            <div class="form-group">
+                <label>Enter Report ID:</label>
+                <input type="text" id="trackReportId" placeholder="e.g., TNEB-20240223-1234">
+                <button onclick="trackReport()" class="submit-btn">Track</button>
+            </div>
+            <div id="trackResult"></div>
+            <button onclick="showNewForm()" class="new-btn">📋 New Report</button>
+        </div>
+        
+        <!-- View All Reports Button -->
+        <div class="actions">
+            <button onclick="showAllReports()" class="view-btn">📋 View All Reports</button>
+        </div>
+        
+        <!-- All Reports Section -->
+        <div id="allReports" style="display: none;">
+            <h3>All Reports</h3>
+            <div id="reportsList"></div>
+            <button onclick="closeReports()" class="close-btn">Close</button>
+        </div>
+        
+    </div> <!-- Closing container div -->
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
